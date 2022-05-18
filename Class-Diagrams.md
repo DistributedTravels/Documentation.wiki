@@ -3,7 +3,8 @@
 # Intra-service classes
 Event Consumers are classes which job is handling incoming events accordingly to the type of event. All of them implement IConsumer interface provided by MassTransit for RabbitMQ.
 
-Data transfer object (DTO) class is a class used for transferring data between different services inside RabbitMQ messages.
+Data Transfer Object (DTO) class is a class used for transferring data between different services inside RabbitMQ messages.
+
 ## Offers
 ## Reservations
 ## Hotels

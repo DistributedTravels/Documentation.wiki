@@ -6,5 +6,3 @@ Price per single seat and/or person for single flight is calculated based on dis
 pricePerPerson = distance/2 + random(0-300)
 ```
 We've taken the distance approach since we've noticed that's a pretty close approximate to recently checked seat prices for the most commonly used ferrying companies.
-
---- rest of services/info ---

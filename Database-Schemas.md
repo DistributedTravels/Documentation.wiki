@@ -10,3 +10,11 @@ Booking table stores a history of purchases of seats and a new entry is added on
 
 [[/images/erd/Transport.png|alt="Transport Service Database Schema"]]
 
+## Hotels Service
+Database of this service contains three tables: Hotel, Room and Reservation.
+ 
+Hotel and Room tables are static and not changed by actions made inside the service. Hotel table stores information about hotels: name, localization, facilities of the hotels. Rooms table in addition presents data about rooms in these hotels (stores types of rooms). Main function of this table is to serve as a list of available rooms in every hotel.
+ 
+Reservation table is the only one which can be changed during service work. It stores information about reservations made by users. Every record is related to the room from the Room table and stores following information: begin and end date of reservation, id of user to whom reservation belongs, and reservation number. Making a reservation adds records to this table, unreserving removes them.
+ 
+[[/images/erd/Hotels.png|alt="Hotels Service Database Schema"]]

@@ -27,10 +27,10 @@ The parameters are:
 * UnbookTravelEvent - command, which retracts a purchase of seats for a flight.
 * UnreserveTravelEvent - command, which lifts a reservation for seats for specified flight
 ### Responses
-* GetAvailableDestinationsReplyEvent - data message, a response to GetAvailableDestinationsEvent command, transferring names of available destinations.
-* GetAvailableSourcesReplyEvent - data message, a response to GetAvailableSourcesEvent command, transferring names of available departure cities.
-* GetAvailableTravelsReplyEvent - data message, a response to GetAvailableTravelsEvent command, transferring data about travels that met the criteria, the transferred data is: travel id, source, destination, departure time, available seats and price.
-* ReserveTravelReplyEvent - data message, a response to ReserveTravelEvent command, transferring status of reservation (success or failure) and price for seats in reserved travel.
+* GetAvailableDestinationsReplyEvent - data message, a response to `GetAvailableDestinationsEvent` command, transferring names of available destinations.
+* GetAvailableSourcesReplyEvent - data message, a response to `GetAvailableSourcesEvent` command, transferring names of available departure cities.
+* GetAvailableTravelsReplyEvent - data message, a response to `GetAvailableTravelsEvent` command, transferring data about travels that met the criteria, the transferred data is: travel id, source, destination, departure time, available seats and price.
+* ReserveTravelReplyEvent - data message, a response to `ReserveTravelEvent` command, transferring status of reservation (success or failure) and price for seats in reserved travel.
 ## Payments
 ### Commands
 * ProcessPaymentEvent - command, which begins payment simulation, it requires credit card credentials as information together with the price to be charged

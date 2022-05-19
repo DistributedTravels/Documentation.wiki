@@ -2,6 +2,21 @@
 ## Offers
 ## Reservations
 ## Hotels
+### Commands
+* GetHotelsEvent - command, which request a list of hotels fulfilling search criteria (by country; if parameter `"any"` is given, then the list of all hotels is returned)
+* GetInfoFromHotelEvent - command, which requests information if there is a possibility of making a reservation in specified hotels with certain parameters and what price would be for this reservation.
+The parameters are:
+    - Id of a hotel, in which a possibility of a reservation is checked,
+    - begin and end date of a reservation period,
+    - number of each type of room which should be available in searched period,
+    - facilities, which searched hotel should offer (breakfast, wifi)
+* ReserveRoomsEvent - command, which reserves certain rooms in required hotels if the criteria given in the request are fulfilled (these are the same parameters as in `GetInfoFromHotelEvent`). Moreover, Ids of user and reservation should be given to identify reservations.
+* UnreserveRoomsEvent - command, which lifts a reservation for certain rooms in a hotel. Id of removed reservation is a parameter.
+### Responses
+* GetHotelsEventReply - data message, a response to `GetHotelsEvent`, contains a list of searched hotels.
+* GetInfoFromHotelEventReply - data message, a response to `GetInfoFromHotelEvent`, contains an information about possibility of making a reservation and a cost, if reservation is possible (if impossible, the cost is 0).
+* ReserveRoomsEventReply - data message, a response to `ReserveRoomsEvent`, contains information if reservation was made, and calculated cost (if reservation was not made, the cost is 0).
+* UnreserveRoomsEventReply - data message, a response to `UnreserveRoomsEvent`, is sent to signalize, that the unreserving operation has ended.
 ## Transports
 ### Commands
 * BookTravelEvent - command, which marks seats as purchased for an existing reservation of seats.

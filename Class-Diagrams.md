@@ -8,6 +8,24 @@ Data Transfer Object (DTO) class is a class used for transferring data between d
 ## Offers
 ## Reservations
 ## Hotels
+[[/images/class_diags/Hotels.png|alt="Hotel Service Class Diagram"]]
+
+Group of classes presented on the left side are Entity Framework object-relational mapping classes, whose role is creation and access to the database. Function of all these classes, except HotelContext, is to map their structure into database tables.
+* HotelContext inherits DbContext - it's used for database connection and access
+* Hotel - specifies hotels available in the service and information about them: name, country, facilities
+* Room - broaden information about hotels by types of rooms which can be reserved in each hotel
+* Reservation - store informations about reservations made upon rooms in hotels by users
+
+On the right side are presented Event Consumers classes. Each consumer handles adequate events presented below:
+* GetHotelsEvent
+* GetInfoFromHotelEvent
+* ReserveRoomsEvent
+* UnreserveRoomsEvent
+
+AdditionalFunctions class is also presented in the foregoing group, it is a static class which provides additional functionality used by consumers.
+
+Single class in the center bottom serves as a DTO class for obtaining information about hotels.
+
 ## Transport
 [[/images/class_diags/Transport.png|alt="Transport Service Class Diagram"]]
 

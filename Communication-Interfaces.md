@@ -35,6 +35,6 @@ The parameters are:
 ### Commands
 * ProcessPaymentEvent - command, which begins payment simulation, it requires credit card credentials as information together with the price to be charged
 ### Responses
-* ProcessPaymentReplyEvent - data message, a response to ProcessPaymentEvent, returns the state of completeness of payment. Possible states are: ACCEPTED, INVALID_CARD_CREDENTIALS, LIMITS_TOO_LOW.
+* ProcessPaymentReplyEvent - data message, a response to `ProcessPaymentEvent`, returns the state of completeness of payment. Possible states are: ACCEPTED, INVALID_CARD_CREDENTIALS, LIMITS_TOO_LOW.
 ## WebAPI
 ### RESTful Endpoints

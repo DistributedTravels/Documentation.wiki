@@ -7,6 +7,16 @@
 * GetOffersReplyEvent - data message, a response to `GetOffersEvent`, contains a list of composed offers
 * GetTripsFromDatabaseReplyEvent - data message, a response to `GetTripsFromDatabaseEvent`, contains a list of trips extracted from Offers database
 ## Reservations
+### Commands
+* AskForReservationStatusEvent - command which checks current reservation status
+* ReserveOfferEvent - command which initiates the saga
+### Responses
+* AskForReservationStatusReplyEvent - contains current reservation status
+* ReserveOfferReplyEvent - simple response letting the one who asked that the saga has begun, contains correlationId for further communication
+* PaymentInformationForReservationReplyEvent - simple response for event (just letting the one who asked know, that the event was received)
+### Events
+* PaymentInformationForReservationEvent - event which let's saga get information for payments service
+* ReservationTimeoutEvent - event for cancelling temporarily reserved offers after a minute
 ## Hotels
 ### Commands
 * GetHotelsEvent - command, which request a list of hotels fulfilling search criteria (by country; if parameter `"any"` is given, then the list of all hotels is returned)

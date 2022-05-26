@@ -4,6 +4,11 @@ Service uses only one Trip table which contains all necessary informations about
 
 [[/images/erd/Offers.png|alt="Offers Service Database Schema"]]
 
+## Reservation Service
+Service uses only one ReservationEntity table which contains all necessary informations about reservations made by users during work of service. Each entry is created for each new booked reservation.
+
+[[/images/erd/Reservation.png|alt="Reservation Service Database Schema"]]
+
 ## Transport Service
 Destination and Source tables are static data tables, as of current version not modified by any service action. Destination stores names and distances to travel destinations, while Source stores names of departure cities in Poland.
 

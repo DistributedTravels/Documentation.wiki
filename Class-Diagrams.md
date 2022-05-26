@@ -1,5 +1,20 @@
 # Inter-service classes
 ## Models
+Models are special classes type which refer to communicates sent between services. They are presented in schemes placed below. In each scheme are these group of models which are handled by or are a result of handling by continuous services. In each scheme `EventModel` class is shown because it is base class for all models (with one exception; will be presented later).
+### Hotel models
+[[/images/models/hotelmodel.png|alt="Hotel Service models"]]
+### Offers models
+[[/images/models/offersmodel.png|alt="Offers Service models"]]
+### Paymaent models
+[[/images/models/paymentsmodel.png|alt="Payment Service models"]]
+### Reservation models
+[[/images/models/reservationmodel.png|alt="Reservation Service models"]]
+In above picture there is presented one model - `ReservationTimeoutEvent` - which does not inherit from `EventModel`
+### Transport models
+[[/images/models/transportmodel.png|alt="Transport Service models"]]
+### WebAPI models
+[[/images/models/webapimodel.png|alt="WebAPI Service models"]]
+
 # Intra-service classes
 Event Consumers are classes which job is handling incoming events accordingly to the type of event. All of them implement IConsumer interface provided by MassTransit for RabbitMQ.
 

@@ -16,9 +16,9 @@ Event Consumers classes are also included in the service (they are presented in 
 * GetTripsFromDatabaseEvent
 * SaveOffersToDatabaseEvent
  
-Functionalities used by consumers related to operations on database objects are extracted to an independent layer. These functionalities are ```GetTrips``` and ```SaveTrips``` methods declared in ITripsService interface and implemented TripsService class inheriting from mentioned interface. Interface and class previously described are presented in the middle bottom of a picture.
+Functionalities used by consumers related to operations on database objects are extracted to an independent layer. These functionalities are `GetTrips` and `SaveTrips` methods declared in ITripsService interface and implemented TripsService class inheriting from mentioned interface. Interface and class previously described are presented in the middle bottom of a picture.
  
-Offers service serves as orchestrator for getting offers saga. Because of that there is a ```OfferStateMachine``` class which maintains the saga. It reacts to another event - ```GetOffersEvent```. There is also a ```StatefulOffer``` class inheriting from ```SagaStateMachineInstance``` which stores state of the saga and elements contained in it. Both ```OfferStateMachine``` and ```StatefulOffer``` are presented in the middle top of the picture.
+Offers service serves as orchestrator for getting offers saga. Because of that there is a `OfferStateMachine` class which maintains the saga. It reacts to another event - `GetOffersEvent`. There is also a `StatefulOffer` class inheriting from `SagaStateMachineInstance` which stores state of the saga and elements contained in it. Both `OfferStateMachine` and `StatefulOffer` are presented in the middle top of the picture.
  
 Last group of classes are - shown in the left bottom corner - three DTO classes for obtaining adequate information:
 * TripDto

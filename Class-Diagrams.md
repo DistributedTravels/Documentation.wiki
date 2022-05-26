@@ -90,5 +90,8 @@ Single class on the right is a DTO class for travel details.
 Left class is an Event Consumer, it's job is handling ProcessPaymentEvent.
 
 Right class is a DTO class for payment card credentials.
-## WebApi
-## Frontend????????
+
+## WebAPI
+[[/images/class_diags/WebAPI.png|alt="WebAPI Service Class Diagram"]]
+
+Classes are grouped into Controller with corresponding DTO classes for retrieving data from body of HTTP requests.

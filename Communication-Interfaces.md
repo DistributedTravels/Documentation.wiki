@@ -11,10 +11,12 @@
 ### Commands
 * AskForReservationStatusEvent - command which checks current reservation status
 * ReserveOfferEvent - command which initiates the saga
+* GetReservationsFromDatabaseEvent - command for getting reservations created for the specified user
 ### Responses
 * AskForReservationStatusReplyEvent - contains current reservation status
 * ReserveOfferReplyEvent - simple response letting the one who asked that the saga has begun, contains correlationId for further communication
 * PaymentInformationForReservationReplyEvent - simple response for event (just letting the one who asked know, that the event was received)
+* GetReservationsFromDatabaseReplyEvent - reply containing reservations created for the specified user
 ### Events
 * PaymentInformationForReservationEvent - event which let's saga get information for payments service
 * ReservationTimeoutEvent - event for cancelling temporarily reserved offers after a minute

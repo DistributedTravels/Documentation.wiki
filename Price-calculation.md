@@ -1,5 +1,12 @@
 # Price
---- rest of services/info ---
+Overall price can be calculated according to the formula below:
+```
+total_price = (priceReturnedByTransportService * numberPfPeople + priceReturnedByHotelService) * 1.5
+```
+`priceReturnedByTransportService` and `priceReturnedByHotelService` are prices returned by transport and hotel services. Calculation of these prices is described in the next sections.
+
+If user give a discount code during reservation, the `total_price` is multiplied by `0.9`.
+
 ## Transport
 Price per single seat and/or person for single flight is calculated based on distance between 2 countries, Source and Destination, one of which always being Poland. The price per person is calculated accordingly:
 ```

@@ -41,6 +41,8 @@ Last group of classes are - shown in the left bottom corner - three DTO classes 
 * HotelDto
 
 ## Reservations
+[[/images/class_diags/Reservation.png|alt="Reservation Service Class Diagram"]]
+
 ## Hotels
 [[/images/class_diags/Hotels.png|alt="Hotel Service Class Diagram"]]
 

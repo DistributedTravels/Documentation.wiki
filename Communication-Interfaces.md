@@ -1,5 +1,6 @@
 # Services
 ## Offers
+### Commands
 * GetOffersEvent - command, which request a list of offers fulfilling search criteria, this command starts getting offers orchestrator
 * GetTripsFromDatabaseEvent - command, which request a list of records about saved trips from Offers database
 * SaveOffersToDatabaseEvent - command, which saves given list of trips to the Offers database

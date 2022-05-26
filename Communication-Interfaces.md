@@ -55,3 +55,10 @@ The parameters are:
 * ProcessPaymentReplyEvent - data message, a response to `ProcessPaymentEvent`, returns the state of completeness of payment. Possible states are: ACCEPTED, INVALID_CARD_CREDENTIALS, LIMITS_TOO_LOW.
 ## WebAPI
 ### RESTful Endpoints
+* Post Auth - used for authenticating user in service
+* Get GetOffers - used for sending request to obtain offers list
+* Get CheckOfferAvailability - used for check if specified offer is still available
+* Post SendInformation - used to exchenge information about payment made by user
+* Post Reserve - used to reserve offer and begin reservation saga
+* Get CheckReservationStatus - used to check status of reservation
+* Get GetReservations - used to list user's reservations

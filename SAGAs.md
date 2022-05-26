@@ -20,6 +20,7 @@ When entering TemporarilyReserved state, the saga schedules a delayed (by one mi
 If at any point the cancellation event or a negative response from payment is received then the saga enters ReservationFailed state.
 If a positive response from payment is received the saga enters SuccessfullyBooked state.
 ReservationFailed and SuccessfullyBooked are both final states.
+When entering ReservationFailed state, the saga sends reservation cancellation commands to hotels and transport services (to rollback changes).
 During any state the saga may receive AskForReservationStatusEvent to which it responds with a specific status:
 * before TemporarilyReserved - WAITING_FOR_RESERVATION
 * during TemporarilyReserved - WAITING_FOR_PAYMENT

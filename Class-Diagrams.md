@@ -6,6 +6,25 @@ Event Consumers are classes which job is handling incoming events accordingly to
 Data Transfer Object (DTO) class is a class used for transferring data between different services inside RabbitMQ messages.
 
 ## Offers
+[[/images/class_diags/Offers.png|alt="Offers Service Class Diagram"]]
+
+Offers service provides two Entity Framework object-relational mapping classes providing possibility of database operations(These classes are presented on the right side of scheme):
+* OffersContext inherits DbContext - it's used for database connection and access
+* Trip - specifies all essential parameters about trips (includes hotel data, transport data, times of trip, information about number of people)
+ 
+Event Consumers classes are also included in the service (they are presented in the top left corner of the picture). There are two events on which each adequate consumer reacts:
+* GetTripsFromDatabaseEvent
+* SaveOffersToDatabaseEvent
+ 
+Functionalities used by consumers related to operations on database objects are extracted to an independent layer. These functionalities are ```GetTrips``` and ```SaveTrips``` methods declared in ITripsService interface and implemented TripsService class inheriting from mentioned interface. Interface and class previously described are presented in the middle bottom of a picture.
+ 
+Offers service serves as orchestrator for getting offers saga. Because of that there is a ```OfferStateMachine``` class which maintains the saga. It reacts to another event - ```GetOffersEvent```. There is also a ```StatefulOffer``` class inheriting from ```SagaStateMachineInstance``` which stores state of the saga and elements contained in it. Both ```OfferStateMachine``` and ```StatefulOffer``` are presented in the middle top of the picture.
+ 
+Last group of classes are - shown in the left bottom corner - three DTO classes for obtaining adequate information:
+* TripDto
+* TravelDto
+* HotelDto
+
 ## Reservations
 ## Hotels
 [[/images/class_diags/Hotels.png|alt="Hotel Service Class Diagram"]]

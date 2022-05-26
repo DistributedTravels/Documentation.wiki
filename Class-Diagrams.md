@@ -43,6 +43,25 @@ Last group of classes are - shown in the left bottom corner - three DTO classes 
 ## Reservations
 [[/images/class_diags/Reservation.png|alt="Reservation Service Class Diagram"]]
 
+Classes grouped in the top-left corner are meant for saga orchestration.
+* StatefulReservation - contains current saga state and variables
+* ReservationStateMachine - orchestrates whole saga by transfering between different states and reacting to events
+
+Classes on the bottom-left are consumers - their responsibility is to communicate with the database when their corresponding events are received.
+* GetReservationsFromDatabaseEventConsumer - gathers all reservations where userId equals the one present in event received
+* SaveReservationToDatabaseEventConsumer - saves received successful reservation to the database
+
+The middle-top class is a DTO
+* ReservationDto - model used for transporting information from ReservationEntity
+
+Classes in the top-right corner are repository classes.
+* ReservationsContext - a database context used for reading, modifying and saving data
+* ReservationEntity - entity class for database reservation object representation
+
+Finally, classes in the bottom-right are an abstraction layer between the repository and the rest of the service
+* IReservationService - interface declaring SaveReservation and GetReservations methods
+* ReservationService - class implementing IReservationService interface, which uses repository classes for communication with the database
+
 ## Hotels
 [[/images/class_diags/Hotels.png|alt="Hotel Service Class Diagram"]]
 
